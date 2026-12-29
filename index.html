@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="库存">
-<link rel="apple-touch-icon" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-ca271e4994f8801e8e730e3c531d6747/.rendered/_assets/icons/apple-touch-icon.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798574315%3B1806350315&q-key-time=1798574315%3B1806350315&q-header-list=host&q-url-param-list=&q-signature=29b94a5c36f50a7ead30f6d31acf88022c7a3daf">
-<link rel="icon" type="image/png" sizes="192x192" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-ca271e4994f8801e8e730e3c531d6747/.rendered/_assets/icons/icon-192.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798574315%3B1806350315&q-key-time=1798574315%3B1806350315&q-header-list=host&q-url-param-list=&q-signature=4e68c2986a78541e6a45add1cbf8cac1e0abfa30">
+<link rel="apple-touch-icon" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-98b38b8b091d25381573202bb1e93f41/.rendered/_assets/icons/apple-touch-icon.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798576232%3B1806352232&q-key-time=1798576232%3B1806352232&q-header-list=host&q-url-param-list=&q-signature=bc4dac9f2b12c0e979a4845302c5982d14fcc206">
+<link rel="icon" type="image/png" sizes="192x192" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-98b38b8b091d25381573202bb1e93f41/.rendered/_assets/icons/icon-192.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798576232%3B1806352232&q-key-time=1798576232%3B1806352232&q-header-list=host&q-url-param-list=&q-signature=dcf30a1e429ca47cec3b966b7dbc12a38599ccfd">
 <!-- 版本自动更新：禁止缓存本页，保证每次打开都拉最新代码 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -24,7 +24,7 @@
 <script>
 (function(){
   try{
-    var BOOT="1.6.0";
+    var BOOT="1.6.1";
     var pv=localStorage.getItem("PEND_HTML_V")||"";
     var ph=localStorage.getItem("PEND_HTML")||"";
     function gt(a,b){var x=(a||"").split(".").map(Number),y=(b||"").split(".").map(Number);
@@ -274,8 +274,8 @@
     <input id="fStoreS" type="number" value="0" inputmode="numeric">
     <label>仓库样品库</label>
     <input id="fWareS" type="number" value="0" inputmode="numeric">
-    <label>低库存预警线（≤ 时标红，默认1）</label>
-    <input id="fLow" type="number" value="1" inputmode="numeric">
+    <label>低库存预警线（固定：门店+仓库 ≤1 就标红）</label>
+    <input id="fLow" type="number" value="1" inputmode="numeric" readonly style="background:#f2f3f5;color:#86909c;">
     <label>备注</label>
     <input id="fNote" placeholder="选填，如 在途/摆放位">
     <div class="btn-row">
@@ -345,7 +345,7 @@
 /* ================= 配置区 ================= */
 /* ★★★ 版本号：每次改了代码上传前，把这里 +1（如 1.4.0 → 1.4.1），
    并同步改 version.json 里的 version，大家打开就会自动提示更新 ★★★ */
-const APP_VERSION="1.6.0"; /* 发版规则：改这里 +1，同时把 head 里 BOOT 改成同样数字，再把 index.html 传一次（仅首次/大改需要）；日常发新版用“我的→发布新版本”即可，不用传文件 */
+const APP_VERSION="1.6.1"; /* 发版规则：改这里 +1，同时把 head 里 BOOT 改成同样数字，再把 index.html 传一次（仅首次/大改需要）；日常发新版用“我的→发布新版本”即可，不用传文件 */
 const DEF_COLORS = ["黑","白","银","灰","金","木纹","红","蓝"];
 let COLORS = JSON.parse(localStorage.getItem("inv_colors") || "null") || [...DEF_COLORS];
 function saveColors(){ localStorage.setItem("inv_colors", JSON.stringify(COLORS)); }
@@ -526,10 +526,10 @@ function render(){
   else if(curFilter==="warehouse") arr=arr.filter(x=>(x.warehouse|0)>0);
   else if(curFilter==="storeSample") arr=arr.filter(x=>(x.store_sample|0)>0);
   else if(curFilter==="whSample") arr=arr.filter(x=>(x.wh_sample|0)>0);
-  else if(curFilter==="low") arr=arr.filter(x=>((x.store|0)+(x.warehouse|0))<=(x.low??2));
+  else if(curFilter==="low") arr=arr.filter(x=>((x.store|0)+(x.warehouse|0))<=1);
   if(!arr.length){ box.innerHTML='<div class="empty">暂无库存，点右下角 ＋ 新增</div>'; return; }
   box.innerHTML=arr.map(x=>{
-    const low=(x.low??2), total=(x.store|0)+(x.warehouse|0), isLow=total<=low;
+    const low=1, total=(x.store|0)+(x.warehouse|0), isLow=total<=low;
     return `<div class="card">
       <div class="top">
         <div><span class="model">${esc(x.model)}</span>${x.color?`<span class="color-tag">${esc(x.color)}</span>`:""}${x.barcode?`<span class="barcode-tag">⌂${esc(x.barcode)}</span>`:""}</div>
@@ -616,7 +616,7 @@ function openSheet(id){
   document.getElementById("fWare").value=it?it.warehouse:0;
   document.getElementById("fStoreS").value=it?(it.store_sample||0):0;
   document.getElementById("fWareS").value=it?(it.wh_sample||0):0;
-  document.getElementById("fLow").value=it?(it.low??2):2;
+  document.getElementById("fLow").value=1;
   document.getElementById("fNote").value=it?(it.note||""):"";
   selColor=it?(it.color||""):"";
   renderColorPicker();
@@ -688,7 +688,7 @@ function saveItem(){
     warehouse:parseInt(document.getElementById("fWare").value)||0,
     store_sample:parseInt(document.getElementById("fStoreS").value)||0,
     wh_sample:parseInt(document.getElementById("fWareS").value)||0,
-    low:parseInt(document.getElementById("fLow").value)||2,
+    low:1,
     note:document.getElementById("fNote").value.trim() };
   const done=async()=>{ if(editId){ await updItem(editId,o,"编辑 "+model); } else { await addItem(o); } closeSheet(); render(); };
   if(editId) requirePass(done); else done();

@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="库存">
-<link rel="apple-touch-icon" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-e90075c06bf76aaf34878f8091728928/.rendered/_assets/icons/apple-touch-icon.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798396817%3B1806172817&q-key-time=1798396817%3B1806172817&q-header-list=host&q-url-param-list=&q-signature=dc79062facd072c1fcba9a8d640a90d15bd4d812">
-<link rel="icon" type="image/png" sizes="192x192" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-e90075c06bf76aaf34878f8091728928/.rendered/_assets/icons/icon-192.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798396817%3B1806172817&q-key-time=1798396817%3B1806172817&q-header-list=host&q-url-param-list=&q-signature=3e1ff231ead191a03a24641eac82610d8640c672">
+<link rel="apple-touch-icon" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-ca271e4994f8801e8e730e3c531d6747/.rendered/_assets/icons/apple-touch-icon.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798574315%3B1806350315&q-key-time=1798574315%3B1806350315&q-header-list=host&q-url-param-list=&q-signature=29b94a5c36f50a7ead30f6d31acf88022c7a3daf">
+<link rel="icon" type="image/png" sizes="192x192" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-ca271e4994f8801e8e730e3c531d6747/.rendered/_assets/icons/icon-192.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798574315%3B1806350315&q-key-time=1798574315%3B1806350315&q-header-list=host&q-url-param-list=&q-signature=4e68c2986a78541e6a45add1cbf8cac1e0abfa30">
 <!-- 版本自动更新：禁止缓存本页，保证每次打开都拉最新代码 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -24,7 +24,7 @@
 <script>
 (function(){
   try{
-    var BOOT="1.5.7";
+    var BOOT="1.6.0";
     var pv=localStorage.getItem("PEND_HTML_V")||"";
     var ph=localStorage.getItem("PEND_HTML")||"";
     function gt(a,b){var x=(a||"").split(".").map(Number),y=(b||"").split(".").map(Number);
@@ -159,6 +159,15 @@
     <input id="cfgKey" placeholder="sb_publishable_… 或 eyJhbGciOi…">
     <label>访问口令（留空=不校验；填了，改数据前要输口令）</label>
     <input id="cfgPass" placeholder="如 shop888">
+    <label>口令免输时长（输对一次后，多久内改数据不用再输）</label>
+    <select id="cfgFreeMin" style="width:100%;padding:9px;border:1px solid #e5e6eb;border-radius:8px;font-size:15px;">
+      <option value="0">每次都要输（最严）</option>
+      <option value="15">15 分钟</option>
+      <option value="30" selected>30 分钟（推荐）</option>
+      <option value="60">1 小时</option>
+      <option value="240">4 小时</option>
+      <option value="720">12 小时</option>
+    </select>
     <label>颜色标签管理（新增/编辑商品时可选的颜色，点 × 删除）</label>
     <div id="colorManage" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;"></div>
     <div class="btn-row">
@@ -200,7 +209,9 @@
   <div class="setup">
     <summary>🔒 口令</summary>
     <p id="passState">口令状态：未设置</p>
-    <p>口令由管理员在“云数据库&口令配置”里设置。设置后，加减库存/新增/删除前会要求输入口令。</p>
+    <p id="freeState">免输状态：—</p>
+    <p>口令由管理员在“系统设置”里设置。设置后，加减库存/新增/删除前要输一次口令；输对后在“免输时长”内不用再输，到期自动重新要。</p>
+    <div class="btn-row"><button class="btn ghost" onclick="lockNow()">🔒 立即锁定（下次改数据要重新输口令）</button></div>
   </div>
   <div class="setup">
     <summary>ℹ️ 版本信息</summary>
@@ -263,8 +274,8 @@
     <input id="fStoreS" type="number" value="0" inputmode="numeric">
     <label>仓库样品库</label>
     <input id="fWareS" type="number" value="0" inputmode="numeric">
-    <label>低库存预警线（≤ 时标红，默认2）</label>
-    <input id="fLow" type="number" value="2" inputmode="numeric">
+    <label>低库存预警线（≤ 时标红，默认1）</label>
+    <input id="fLow" type="number" value="1" inputmode="numeric">
     <label>备注</label>
     <input id="fNote" placeholder="选填，如 在途/摆放位">
     <div class="btn-row">
@@ -334,7 +345,7 @@
 /* ================= 配置区 ================= */
 /* ★★★ 版本号：每次改了代码上传前，把这里 +1（如 1.4.0 → 1.4.1），
    并同步改 version.json 里的 version，大家打开就会自动提示更新 ★★★ */
-const APP_VERSION = "1.5.7"; /* 发版规则：改这里 +1，同时把 head 里 BOOT 改成同样数字，再把 index.html 传一次（仅首次/大改需要）；日常发新版用“我的→发布新版本”即可，不用传文件 */
+const APP_VERSION="1.6.0"; /* 发版规则：改这里 +1，同时把 head 里 BOOT 改成同样数字，再把 index.html 传一次（仅首次/大改需要）；日常发新版用“我的→发布新版本”即可，不用传文件 */
 const DEF_COLORS = ["黑","白","银","灰","金","木纹","红","蓝"];
 let COLORS = JSON.parse(localStorage.getItem("inv_colors") || "null") || [...DEF_COLORS];
 function saveColors(){ localStorage.setItem("inv_colors", JSON.stringify(COLORS)); }
@@ -399,13 +410,14 @@ document.getElementById("sqlBox").value = SQL;
 document.getElementById("cfgUrl").value = CFG.url || "";
 document.getElementById("cfgKey").value = CFG.key || "";
 document.getElementById("cfgPass").value = CFG.pass || "";
+if(document.getElementById("cfgFreeMin")) document.getElementById("cfgFreeMin").value = (CFG.freeMin!=null?CFG.freeMin:30);
 document.getElementById("meName").value = ME;
 renderWho();
 renderColorManage();
 
 /* ================= 云端 ================= */
 function headers(){ return { "apikey":CFG.key,"Authorization":"Bearer "+CFG.key,
-  "Content-Type":"application/json","Prefer":"return=representation" }; }
+  "Content-Type":"application/json","Prefer":"return=representation","x-shop-pass":(CFG.pass||"") }; }
 async function cloudList(){ const r=await fetch(CFG.url+"/rest/v1/"+TABLE+"?select=*&order=updated_at.desc",{headers:headers()}); if(!r.ok)throw new Error(await r.text()); return r.json(); }
 async function cloudAdd(o){ const r=await fetch(CFG.url+"/rest/v1/"+TABLE,{method:"POST",headers:headers(),body:JSON.stringify(o)}); if(!r.ok)throw new Error(await r.text()); return r.json(); }
 async function cloudUpd(id,o){ const r=await fetch(CFG.url+"/rest/v1/"+TABLE+"?id=eq."+id,{method:"PATCH",headers:headers(),body:JSON.stringify(o)}); if(!r.ok)throw new Error(await r.text()); }
@@ -474,7 +486,8 @@ function saveLocal(){ localStorage.setItem("inv_local",JSON.stringify(DATA)); }
 function saveLogsLocal(){ localStorage.setItem("inv_logs",JSON.stringify(LOGS)); }
 function who(){ return ME || "匿名"; }
 function renderWho(){ document.getElementById("whoBar").textContent = ME? ("操作身份："+ME) : "未署名（点“我的”设置）";
-  document.getElementById("passState").textContent = CFG.pass? "口令：已设置" : "口令：未设置";
+  document.getElementById("passState").textContent = CFG.pass? "口令：已设置（免输 "+(CFG.freeMin!=null?CFG.freeMin:30)+" 分钟）" : "口令：未设置";
+  updateFreeState();
   const vt=document.getElementById("verTag"); if(vt) vt.textContent="v"+APP_VERSION;
   const vm=document.getElementById("meVer"); if(vm) vm.textContent="当前版本 v"+APP_VERSION; }
 
@@ -763,13 +776,28 @@ async function doTransfer(){
 }
 
 /* ================= 口令 ================= */
-function requirePass(cb){ if(!CFG.pass){ cb(); return; } passCb=cb;
+function requirePass(cb){ if(!CFG.pass){ cb(); return; }
+  var until=parseInt(localStorage.getItem("pass_until")||"0",10);
+  if(until && Date.now()<until){ cb(); return; }  /* 免输期内，直接放行 */
+  passCb=cb;
   document.getElementById("passInput").value=""; document.getElementById("passErr").textContent="";
   document.getElementById("passMask").style.display="flex"; }
 function confirmPass(){ const v=document.getElementById("passInput").value;
-  if(v===CFG.pass){ document.getElementById("passMask").style.display="none"; const c=passCb; passCb=null; if(c)c(); }
+  if(v===CFG.pass){ document.getElementById("passMask").style.display="none";
+    var mins=(CFG.freeMin!=null?parseInt(CFG.freeMin,10):30);
+    if(mins>0){ localStorage.setItem("pass_until", String(Date.now()+mins*60*1000)); }
+    else { localStorage.removeItem("pass_until"); }
+    var c=passCb; passCb=null; updateFreeState(); if(c)c(); }
   else document.getElementById("passErr").textContent="口令错误"; }
 function cancelPass(){ document.getElementById("passMask").style.display="none"; passCb=null; }
+function lockNow(){ localStorage.removeItem("pass_until"); updateFreeState(); alert("已立即锁定，下次加减/删除要重新输口令"); }
+function updateFreeState(){ var el=document.getElementById("freeState"); if(!el)return;
+  if(!CFG.pass){ el.textContent="免输状态：未设口令"; return; }
+  var until=parseInt(localStorage.getItem("pass_until")||"0",10);
+  var mins=(CFG.freeMin!=null?parseInt(CFG.freeMin,10):30);
+  if(mins<=0){ el.textContent="免输状态：每次都要输"; return; }
+  if(until && Date.now()<until){ var m=Math.ceil((until-Date.now())/60000); el.textContent="免输状态：✅ 有效中（约 "+m+" 分钟后重新要口令）"; }
+  else { el.textContent="免输状态：已过期，下次改数据要重输（时长 "+mins+" 分钟）"; } }
 function ensureName(){ if(ME)return true; alert("请先在“我的”里填你的名字，方便记录谁改的"); switchTab("me"); return false; }
 function saveName(){ const n=document.getElementById("meName").value.trim();
   if(!n){ alert("请填名字"); return; } ME=n; localStorage.setItem("me_name",n); renderWho();
@@ -781,7 +809,7 @@ function saveCfg(){
   const key=document.getElementById("cfgKey").value.trim();
   const pass=document.getElementById("cfgPass").value.trim();
   if(!url||!key){ document.getElementById("cfgMsg").textContent="URL 和 key 都要填"; return; }
-  CFG={url,key,pass}; localStorage.setItem("sb_cfg",JSON.stringify(CFG));
+  CFG={url,key,pass,freeMin:parseInt((document.getElementById("cfgFreeMin")||{}).value||"30",10)}; localStorage.setItem("sb_cfg",JSON.stringify(CFG)); localStorage.removeItem("pass_until");
   useCloud=true; document.getElementById("cfgMsg").textContent="连接中...";
   cloudList().then(async()=>{ document.getElementById("cfgMsg").textContent="✅ 连接成功！";
     renderWho(); await syncColorsFromCloud(); startPoll(); refresh(); }).catch(e=>{ document.getElementById("cfgMsg").textContent="❌ 连接失败："+e.message; });

@@ -1,4 +1,5 @@
 {
-  "version": "1.5.7",
-  "note": "改名系统设置+修黄条"
+  "version": "1.6.0",
+  "note": "新商品默认预警线改为1（门店+仓库≤1标红），老商品不动",
+  "url": "https://yigao-sz.github.io/kucun/"
 }

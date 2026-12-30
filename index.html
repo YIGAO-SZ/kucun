@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="库存">
-<link rel="apple-touch-icon" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-dbcddc2579300129fc062737dd55d0c2/.rendered/_assets/icons/apple-touch-icon.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798618991%3B1806394991&q-key-time=1798618991%3B1806394991&q-header-list=host&q-url-param-list=&q-signature=cc299ba4827dc5ddd95c2781c56c6db17494195b">
-<link rel="icon" type="image/png" sizes="192x192" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-dbcddc2579300129fc062737dd55d0c2/.rendered/_assets/icons/icon-192.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798618991%3B1806394991&q-key-time=1798618991%3B1806394991&q-header-list=host&q-url-param-list=&q-signature=a286b0158b35992e435c62d34b79a02a97e0add2">
+<link rel="apple-touch-icon" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-0ce5570a4c23fdf18578ea7402b6917e/.rendered/_assets/icons/apple-touch-icon.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798637277%3B1806413277&q-key-time=1798637277%3B1806413277&q-header-list=host&q-url-param-list=&q-signature=f917c2baafbfd5837a672e6b614d04cd0229b5fd">
+<link rel="icon" type="image/png" sizes="192x192" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-0ce5570a4c23fdf18578ea7402b6917e/.rendered/_assets/icons/icon-192.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798637277%3B1806413277&q-key-time=1798637277%3B1806413277&q-header-list=host&q-url-param-list=&q-signature=0270ea90ac79840b64a058fbe1494c9573e996b8">
 <!-- 版本自动更新：禁止缓存本页，保证每次打开都拉最新代码 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -24,7 +24,7 @@
 <script>
 (function(){
   try{
-    var BOOT="1.6.2";
+    var BOOT="1.6.3";
     var pv=localStorage.getItem("PEND_HTML_V")||"";
     var ph=localStorage.getItem("PEND_HTML")||"";
     function gt(a,b){var x=(a||"").split(".").map(Number),y=(b||"").split(".").map(Number);
@@ -345,7 +345,7 @@
 /* ================= 配置区 ================= */
 /* ★★★ 版本号：每次改了代码上传前，把这里 +1（如 1.4.0 → 1.4.1），
    并同步改 version.json 里的 version，大家打开就会自动提示更新 ★★★ */
-const APP_VERSION="1.6.2"; /* 发版规则：改这里 +1，同时把 head 里 BOOT 改成同样数字，再把 index.html 传一次（仅首次/大改需要）；日常发新版用“我的→发布新版本”即可，不用传文件 */
+const APP_VERSION="1.6.3"; /* 发版规则：改这里 +1，同时把 head 里 BOOT 改成同样数字，再把 index.html 传一次（仅首次/大改需要）；日常发新版用“我的→发布新版本”即可，不用传文件 */
 const DEF_COLORS = ["黑","白","银","灰","金","木纹","红","蓝"];
 let COLORS = JSON.parse(localStorage.getItem("inv_colors") || "null") || [...DEF_COLORS];
 function saveColors(){ localStorage.setItem("inv_colors", JSON.stringify(COLORS)); }
@@ -417,7 +417,7 @@ renderColorManage();
 
 /* ================= 云端 ================= */
 function headers(){ return { "apikey":CFG.key,"Authorization":"Bearer "+CFG.key,
-  "Content-Type":"application/json","Prefer":"return=representation","x-shop-pass":(CFG.pass||"") }; }
+  "Content-Type":"application/json","Prefer":"return=representation","x-shop-pass":currentPass() }; }
 async function cloudList(){ const r=await fetch(CFG.url+"/rest/v1/"+TABLE+"?select=*&order=updated_at.desc",{headers:headers()}); if(!r.ok)throw new Error(await r.text()); return r.json(); }
 async function cloudAdd(o){ const r=await fetch(CFG.url+"/rest/v1/"+TABLE,{method:"POST",headers:headers(),body:JSON.stringify(o)}); if(!r.ok)throw new Error(await r.text()); return r.json(); }
 async function cloudUpd(id,o){ const r=await fetch(CFG.url+"/rest/v1/"+TABLE+"?id=eq."+id,{method:"PATCH",headers:headers(),body:JSON.stringify(o)}); if(!r.ok)throw new Error(await r.text()); }
@@ -691,7 +691,7 @@ function saveItem(){
     low:1,
     note:document.getElementById("fNote").value.trim() };
   const done=async()=>{ try{ if(editId){ await updItem(editId,o,"编辑 "+model); } else { await addItem(o); } closeSheet(); render(); }
-    catch(e){ alert("❌ 保存失败：\n"+(e&&e.message?e.message:e)+"\n\n请检查：①「我的→系统设置→访问口令」是否填 182111\n②右上角是否“已同步”（网络）"); } };
+    catch(e){ var _p=currentPass(); alert("❌ 保存失败：\n"+(e&&e.message?e.message:e)+"\n\n本次发出的口令=["+(_p||"空")+"] 长度"+(_p?_p.length:0)+"\n数据库要求口令=182111\n\n若口令显示为空或不对：点「我的→系统设置→访问口令」填 182111 保存，再回来重试"); } };
   requirePass(done);
 }
 
@@ -777,21 +777,28 @@ async function doTransfer(){
 }
 
 /* ================= 口令 ================= */
-function requirePass(cb){ if(!CFG.pass){ cb(); return; }
+var RUNTIME_PASS="";
+function currentPass(){ return RUNTIME_PASS || (CFG.pass||""); }
+function requirePass(cb){
   var until=parseInt(localStorage.getItem("pass_until")||"0",10);
-  if(until && Date.now()<until){ cb(); return; }  /* 免输期内，直接放行 */
+  /* 免输期内 且 已经有口令(运行时或设置里) -> 直接放行 */
+  if(until && Date.now()<until && currentPass()){ cb(); return; }
   passCb=cb;
   document.getElementById("passInput").value=""; document.getElementById("passErr").textContent="";
-  document.getElementById("passMask").style.display="flex"; }
-function confirmPass(){ const v=document.getElementById("passInput").value;
-  if(v===CFG.pass){ document.getElementById("passMask").style.display="none";
-    var mins=(CFG.freeMin!=null?parseInt(CFG.freeMin,10):30);
-    if(mins>0){ localStorage.setItem("pass_until", String(Date.now()+mins*60*1000)); }
-    else { localStorage.removeItem("pass_until"); }
-    var c=passCb; passCb=null; updateFreeState(); if(c)c(); }
-  else document.getElementById("passErr").textContent="口令错误"; }
+  document.getElementById("passMask").style.display="flex";
+  setTimeout(function(){var el=document.getElementById("passInput"); if(el)el.focus();},50); }
+function confirmPass(){ var v=(document.getElementById("passInput").value||"").trim();
+  if(!v){ document.getElementById("passErr").textContent="请输入口令"; return; }
+  /* 若系统设置里配了口令，必须一致；没配则接受任意非空输入作为本次口令 */
+  if(CFG.pass && v!==CFG.pass){ document.getElementById("passErr").textContent="口令错误（应为系统设置里的访问口令）"; return; }
+  RUNTIME_PASS=v;
+  document.getElementById("passMask").style.display="none";
+  var mins=(CFG.freeMin!=null?parseInt(CFG.freeMin,10):30);
+  if(mins>0){ localStorage.setItem("pass_until", String(Date.now()+mins*60*1000)); }
+  else { localStorage.removeItem("pass_until"); }
+  var c=passCb; passCb=null; updateFreeState(); if(c)c(); }
 function cancelPass(){ document.getElementById("passMask").style.display="none"; passCb=null; }
-function lockNow(){ localStorage.removeItem("pass_until"); updateFreeState(); alert("已立即锁定，下次加减/删除要重新输口令"); }
+function lockNow(){ localStorage.removeItem("pass_until"); RUNTIME_PASS=""; updateFreeState(); alert("已立即锁定，下次加减/删除要重新输口令"); }
 function updateFreeState(){ var el=document.getElementById("freeState"); if(!el)return;
   if(!CFG.pass){ el.textContent="免输状态：未设口令"; return; }
   var until=parseInt(localStorage.getItem("pass_until")||"0",10);

@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="库存">
-<link rel="apple-touch-icon" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-fcc0e57256c5973fa6295456d41f7ebe/.rendered/_assets/icons/apple-touch-icon.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798647979%3B1806423979&q-key-time=1798647979%3B1806423979&q-header-list=host&q-url-param-list=&q-signature=7dbd5c9c67912a303ccc16fd004ee681d4937f72">
-<link rel="icon" type="image/png" sizes="192x192" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-fcc0e57256c5973fa6295456d41f7ebe/.rendered/_assets/icons/icon-192.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798647979%3B1806423979&q-key-time=1798647979%3B1806423979&q-header-list=host&q-url-param-list=&q-signature=44ec050a0f0360f31997860d51d6af7a2bcdf7f6">
+<link rel="apple-touch-icon" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-148214ec2b2a0c4220ec375e60c62fb8/.rendered/_assets/icons/apple-touch-icon.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798649691%3B1806425691&q-key-time=1798649691%3B1806425691&q-header-list=host&q-url-param-list=&q-signature=f1beef30d4b194a4b75625182ae9125e8b714c8b">
+<link rel="icon" type="image/png" sizes="192x192" href="https://one-agent-prod-1343551737.cos.ap-guangzhou.myqcloud.com/artifacts/1901/1a2a742b2e974bef8fd138c92b441129/0T2yJ6qWsKG/task-148214ec2b2a0c4220ec375e60c62fb8/.rendered/_assets/icons/icon-192.png?q-sign-algorithm=sha1&q-ak=AKIDDMTk0KZdUSL21fBYigcl3C8rMeiT5TdZ&q-sign-time=1798649691%3B1806425691&q-key-time=1798649691%3B1806425691&q-header-list=host&q-url-param-list=&q-signature=99734a7893f9beab156f2b38481f30842571cd6d">
 <!-- 版本自动更新：禁止缓存本页，保证每次打开都拉最新代码 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -24,7 +24,7 @@
 <script>
 (function(){
   try{
-    var BOOT="1.7.2";
+    var BOOT="1.7.4";
     var pv=localStorage.getItem("PEND_HTML_V")||"";
     var ph=localStorage.getItem("PEND_HTML")||"";
     function gt(a,b){var x=(a||"").split(".").map(Number),y=(b||"").split(".").map(Number);
@@ -39,48 +39,50 @@
 })();
 </script>
 <style>
+html,body{overflow-x:hidden;max-width:100vw;}
+
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
          background:#f2f3f5; color:#1f2329; padding-bottom:64px; }
-  header { position:sticky; top:0; z-index:20; background:#1677ff; color:#fff; padding:12px 14px;
+  header { position:sticky; top:0; z-index:20; background:#1677ff; color:#fff; padding:11px 14px 10px;
            box-shadow:0 2px 8px rgba(0,0,0,.08); }
-  header h1 { margin:0; font-size:17px; display:flex; align-items:center; justify-content:space-between; }
-  .sync { font-size:11px; font-weight:400; opacity:.9; display:flex; align-items:center; gap:5px; }
+  header h1 { margin:0; font-size:17px; line-height:1.25; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .sync { font-size:11px; font-weight:400; opacity:.95; display:flex; align-items:center; gap:4px; white-space:nowrap; }
   .dot { width:8px; height:8px; border-radius:50%; background:#ffd666; }
   .dot.on { background:#95de64; } .dot.err { background:#ff7875; }
   .who { font-size:11px; opacity:.9; margin-top:3px; }
-  .toolbar { padding:10px 12px; background:#fff; border-bottom:1px solid #e5e6eb; position:sticky; top:50px; z-index:15; }
-  .search-row { display:flex; gap:6px; }
-  .search { flex:1; padding:9px 12px; border:1px solid #e5e6eb; border-radius:8px; font-size:15px; outline:none; }
-  .icon-btn { width:40px; border:1px solid #e5e6eb; border-radius:8px; background:#f7f8fa; font-size:18px; }
-  .filters { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
-  .chip { padding:4px 12px; border-radius:14px; font-size:12px; background:#f2f3f5; color:#4e5969; border:1px solid transparent; }
+  .toolbar { padding:10px 12px 9px; background:#fff; border-bottom:1px solid #e5e6eb; position:sticky; top:49px; z-index:15; }
+  .search-row { display:flex; gap:8px; align-items:center; }
+  .search { flex:1; min-width:0; padding:9px 12px; border:1px solid #e5e6eb; border-radius:10px; font-size:15px; line-height:1.2; outline:none; }
+  .icon-btn { flex:0 0 40px; height:38px; border:1px solid #e5e6eb; border-radius:10px; background:#f7f8fa; font-size:18px; display:flex; align-items:center; justify-content:center; }
+  .filters { display:flex; gap:7px; margin-top:10px; flex-wrap:wrap; align-items:center; }
+  .chip { padding:6px 13px; border-radius:15px; font-size:12px; line-height:1; background:#f2f3f5; color:#4e5969; border:1px solid transparent; display:inline-flex; align-items:center; justify-content:center; }
   .chip.active { background:#e6f0ff; color:#1677ff; border-color:#91caff; }
-  .list { padding:8px 12px; }
-  .card { background:#fff; border-radius:10px; padding:12px; margin-bottom:8px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
-  .card .top { display:flex; justify-content:space-between; align-items:flex-start; }
+  .list { padding:10px; }
+  .card { background:#fff; border-radius:12px; padding:12px 12px 10px; margin-bottom:9px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .card .top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
   .model { font-size:16px; font-weight:600; }
   .color-tag { font-size:11px; padding:2px 8px; border-radius:10px; background:#f2f3f5; color:#4e5969; margin-left:6px; }
   .barcode-tag { font-size:10px; color:#86909c; margin-left:6px; }
   .del { color:#c9cdd4; font-size:18px; padding:0 4px; }
-  .stock-row { display:flex; gap:8px; margin-top:10px; }
-  .stock-box { flex:1; background:#f7f8fa; border-radius:8px; padding:8px; text-align:center; }
+  .stock-row { display:flex; gap:6px; margin-top:10px; width:100%; }
+  .stock-box { flex:1 1 0; min-width:0; background:#f7f8fa; border-radius:8px; padding:6px 4px; text-align:center; overflow:hidden; }
   .stock-box.sample { background:#fff7e6; }   .stock-box.sample .label { color:#b88210; }
-  .stock-box .label { font-size:11px; color:#86909c; }
-  .counter { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:4px; }
-  .counter button { width:28px; height:28px; border:none; border-radius:6px; background:#1677ff; color:#fff;
+  .stock-box .label { font-size:11px; color:#86909c; line-height:1.2; }
+  .counter { display:flex; align-items:center; justify-content:center; gap:5px; margin-top:4px; }
+  .counter button { width:25px; height:25px; flex:0 0 25px; border:none; border-radius:6px; background:#1677ff; color:#fff;
                     font-size:18px; line-height:1; display:flex; align-items:center; justify-content:center; }
   .counter button.minus { background:#f53f3f; }
-  .counter .num { font-size:18px; font-weight:600; min-width:34px; }
+  .counter .num { font-size:17px; font-weight:600; min-width:30px; text-align:center; line-height:1; }
   .counter .num.low { color:#f53f3f; }
   .note { font-size:12px; color:#86909c; margin-top:8px; }
   .updated { font-size:10px; color:#c9cdd4; margin-top:6px; }
-  .fab { position:fixed; right:16px; bottom:70px; width:52px; height:52px; border-radius:50%;
+  .fab { position:fixed; right:16px; bottom:72px; width:52px; height:52px; border-radius:50%;
          background:#1677ff; color:#fff; font-size:30px; border:none; box-shadow:0 4px 12px rgba(22,119,255,.4); z-index:30; }
   .tabbar { position:fixed; left:0; right:0; bottom:0; height:56px; background:#fff; border-top:1px solid #e5e6eb;
             display:flex; z-index:25; }
-  .tabbar div { flex:1; text-align:center; font-size:10px; color:#86909c; padding-top:8px; }
-  .tabbar div .ic { font-size:20px; line-height:1; }
+  .tabbar div { flex:1; text-align:center; font-size:10px; color:#86909c; padding-top:9px; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .tabbar div .ic { font-size:21px; line-height:1; }
   .tabbar div.active { color:#1677ff; }
   .mask { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:40; display:none; align-items:flex-end; }
   .sheet { background:#fff; width:100%; border-radius:16px 16px 0 0; padding:18px 16px 30px; max-height:88vh; overflow:auto; }
@@ -351,7 +353,7 @@
 /* ================= 配置区 ================= */
 /* ★★★ 版本号：每次改了代码上传前，把这里 +1（如 1.4.0 → 1.4.1），
    并同步改 version.json 里的 version，大家打开就会自动提示更新 ★★★ */
-const APP_VERSION="1.7.2"; /* 发版规则：改这里 +1，同时把 head 里 BOOT 改成同样数字，再把 index.html 传一次（仅首次/大改需要）；日常发新版用“我的→发布新版本”即可，不用传文件 */
+const APP_VERSION="1.7.4"; /* 发版规则：改这里 +1，同时把 head 里 BOOT 改成同样数字，再把 index.html 传一次（仅首次/大改需要）；日常发新版用“我的→发布新版本”即可，不用传文件 */
 const DEF_COLORS = ["黑","白","银","灰","金","木纹","红","蓝"];
 let COLORS = JSON.parse(localStorage.getItem("inv_colors") || "null") || [...DEF_COLORS];
 function saveColors(){ localStorage.setItem("inv_colors", JSON.stringify(COLORS)); }

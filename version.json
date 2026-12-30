@@ -1,5 +1,1 @@
-{
-  "version": "1.6.3",
-  "note": "修复新增/编辑保存被数据库拒绝(42501)：保存强制弹口令、输什么发什么；失败弹窗显示实际口令；预警统一≤1",
-  "url": "https://yigao-sz.github.io/kucun/"
-}
+{"version":"1.6.5","note":"锁死+口令免输30分+预警统一≤1+票据解锁","url":"https://yigao-sz.github.io/kucun/"}
